@@ -323,10 +323,10 @@ body[data-mode=set] #tools{padding-top:0;border:0}
 #choices.pairs:has(button:nth-child(2):last-child) button:first-child{grid-column:2}
 #choices button,#choices.firstWords button,#choices.pairs button{
  appearance:none;box-sizing:border-box;width:100%;height:39px;min-height:39px;border-radius:9px;font-size:14px;line-height:1.12;padding:0 2px;font-weight:550;letter-spacing:-.01em}
-[data-kind=number]{--bg:#edf3fb;--fg:#264d80;--rim:#dce7f5}
-[data-kind=fraction]{--bg:#ffedd6;--fg:#88430e;--rim:#f7d8b1}
-[data-kind=link]{--bg:#e1f3ee;--fg:#155e53;--rim:#c6e7de}
-[data-kind=day]{--bg:#f0e2ff;--fg:#64249a;--rim:#d9baf7}
+[data-kind=number]{--bg:#eaf0f6;--fg:var(--ink);--rim:#dbe3eb}
+[data-kind=fraction]{--bg:#f7eee3;--fg:var(--ink);--rim:#e9dfd2}
+[data-kind=link]{--bg:#e6f0ec;--fg:var(--ink);--rim:#d6e5df}
+[data-kind=day]{--bg:#eeebf4;--fg:var(--ink);--rim:#dfdce9}
 #choices button[data-kind],#sentence button[data-kind]{color:var(--fg);background:var(--bg);border:1px solid var(--rim)}
 #sentence button[data-kind]{border-radius:8px;padding:4px 6px;font-size:16px}
 #choices button.selected,#sentence button.selected[data-kind],#choices button:hover{border-color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg)}
@@ -367,7 +367,8 @@ body[data-mode=set] #tools{padding-top:0;border:0}
 .shortOn .timerow .label{display:block;color:#434e68;font-size:13px;margin-bottom:6px}
 #period{color:#934114;font-weight:750;margin-left:.45em} .shortOn .timerow .label{font-size:clamp(11px,8cqw,13px);line-height:18px;white-space:nowrap}
 #setPanel #setTarget:not(.words){width:min(100%,270px);container-type:inline-size}
-#targetFlip{margin-left:0}
+#targetFlip{margin-inline:auto}
+#setPanel #setTarget:not(.words){justify-self:center}
 #digitalPanel .answerline input{background:linear-gradient(#303c56 49%,#172035 49% 51%,#27324b 51%);border:4px solid #172035;color:#fffaf0;caret-color:#ff9367;padding:0}
 #digitalPanel .answerline .colon{color:#d75a29}
 @media(max-width:780px){#setPanel #setTarget:not(.words){width:min(100%,206px)}.timerow{min-height:106px}.timerow .timebox{max-width:245px}}
@@ -401,6 +402,8 @@ body[data-mode=set] #tools{padding-top:0;border:0}
 #spokenPanel #choices button:is(:hover,.selected){border-color:#65738d}
 #spokenPanel #choices button.selected{box-shadow:inset 0 0 0 1px #485976}
 #spokenPanel #choices.firstWords button{height:39px}
+#spokenPanel :is(#choices,#sentence) button.selected{border-color:#63718c;box-shadow:none;outline:2px solid #63718c;outline-offset:-2px}
+#spokenPanel :is(#choices,#sentence) button:focus-visible{outline:2px solid #414b68!important;outline-offset:2px}
 </style></head>
 <body><main>
 <header><b>KEERPUNT</b><h1>Oefenklok</h1><button id="choose">Kies oefening</button></header>
@@ -446,7 +449,7 @@ body[data-mode=set] #tools{padding-top:0;border:0}
 <div id="viewBox" hidden><label>Digitale tijd (24 uur)<input role="switch" id="showDigital" type="checkbox" checked></label><label>Digitale tijd (12 uur)<input role="switch" id="show12" type="checkbox"></label><label>Tijd in woorden<input role="switch" id="showSpeech" type="checkbox" checked></label></div></div></div>
 <section id="setPanel" class="card hidden">
 <div class="taskhead"><h2>Zet de klok op</h2><button id="notation">In woorden</button></div>
-<p class="prompt">Sleep de wijzers en kies de juiste daghelft.</p><div id="setTarget" class="tasktitle"></div>
+<p class="prompt">Zet de wijzers goed en kies AM of PM.</p><div id="setTarget" class="tasktitle"></div>
 <div id="setControls"></div>
 <div class="actions"><button id="setCheck" class="primary">Controleer</button><button id="setNew">Nieuwe tijd</button></div>
 <div id="setFeedback" class="feedback" aria-live="polite"></div></section>
@@ -458,14 +461,14 @@ body[data-mode=set] #tools{padding-top:0;border:0}
 <button id="finish" hidden>Ronde afsluiten</button><dialog id="result"><h2>Jouw ronde</h2><div id="totals"></div><div class="actions"><button id="back">Naar de klok</button><button class="primary" id="again">Nieuwe ronde</button></div></dialog><section id="infoPanel" class="card"><div class="label">Oefenhulp</div><div id="info" class="smallnote mt">Sleep de wijzers, kies AM of PM en zie de digitale en uitgesproken tijd veranderen.</div><div id="score" class="score mt hidden"></div></section>
 </div>
 </div>
-<footer><strong>© 2026 Bart Vermeulen | KEERPUNT | Versie 4.3</strong><p>Ontwikkeld voor het basisonderwijs. Vrij te gebruiken voor educatieve, niet-commerciële doeleinden. Zonder voorafgaande toestemming is commerciële exploitatie, wijziging of herpublicatie niet toegestaan, voor zover wettelijk toegestaan. Alle rechten voorbehouden.</p></footer>
+<footer><strong>© 2026 Bart Vermeulen | KEERPUNT | Versie 4.5</strong><p>Ontwikkeld voor het basisonderwijs. Vrij te gebruiken voor educatieve, niet-commerciële doeleinden. Zonder voorafgaande toestemming is commerciële exploitatie, wijziging of herpublicatie niet toegestaan, voor zover wettelijk toegestaan. Alle rechten voorbehouden.</p></footer>
 </main>
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id),wrap=x=>(x%1440+1440)%1440,pad=n=>String(n).padStart(2,'0');
 const hours=['twaalf','een','twee','drie','vier','vijf','zes','zeven','acht','negen','tien','elf'];
 const numbers=['','een','twee','drie','vier','vijf','zes','zeven','acht','negen','tien','elf','twaalf','dertien','veertien'];
-let mode='free',current=0,target=current,setKind='digital',spokenSource='analog',drag=null,lastPointer=null,dragStart=null,correct=0,attempts=0,level=3,lastRandom=null;
+let chosenHalf=null;let mode='free',current=0,target=current,setKind='digital',spokenSource='analog',drag=null,lastPointer=null,dragStart=null,correct=0,attempts=0,level=3,lastRandom=null;
 const phase=t=>{const h=Math.floor(t/60);return h<6?0:h<12?1:h<18?2:3};
 function segments(t){const h=Math.floor(t/60),m=t%60;let amount='',relation='',hour=h%12;
  if(m===0)relation='uur';
@@ -505,8 +508,8 @@ function flipTime(value,id='digitalPromptTime'){
  })
 }
 function draw(){const h=Math.floor(current/60),m=current%60;hand('hourhand',(h%12)*30+m*.5,76);hand('minutehand',m*6,118);
- document.querySelectorAll('.day').forEach((e,i)=>e.classList.toggle('on',i===phase(current)));
- $('am').classList.toggle('active',h<12);$('pm').classList.toggle('active',h>=12);
+ const showHalf=mode!=='set'||chosenHalf!==null;document.querySelectorAll('.day').forEach((e,i)=>e.classList.toggle('on',showHalf&&i===phase(current)));
+ ['am','pm'].forEach((id,i)=>{const active=showHalf&&Math.floor(h/12)===i;$(id).classList.toggle('active',active);$(id).setAttribute('aria-pressed',String(active))});
  const digital=$('showDigital').checked,short=$('show12').checked;
  document.body.classList.toggle('shortOn',short);
  $('digitalOutput').parentElement.hidden=!digital;
@@ -554,7 +557,7 @@ $('closeMenu').onclick=()=>$('menu').close();
 $('live').onclick=()=>running?pause():start();
 $('show12').onchange=()=>document.body.classList.toggle('shortOn',$('show12').checked);
 
-function setTime(t){if(mode==='free')pause();if(mode==='set'&&current!==wrap(t))feedback('setFeedback','');current=wrap(t);draw()}
+function setTime(t){if(mode==='set'&&chosenHalf!==null)t=wrap(t)%720+chosenHalf*720;if(mode==='free')pause();if(mode==='set'&&current!==wrap(t))feedback('setFeedback','');current=wrap(t);draw()}
 function randomTime(){
  const minuteOptions={1:[0,30],2:[0,15,30,45],3:Array.from({length:12},(_,i)=>i*5),4:Array.from({length:60},(_,i)=>i)}[level];
  let result;
@@ -582,7 +585,7 @@ $('finish').onclick=()=>{
 };
 $('again').onclick=()=>{$('result').close();switchMode(mode)};
 $('back').onclick=()=>{$('result').close();switchMode('free')};
-function newExercise(){target=randomTime();if(mode==='set')current=target===610?510:610;else current=target;
+function newExercise(){target=randomTime();chosenHalf=null;current=mode==='set'?0:target;
  resetAnswer();$('hourInput').value='';$('minuteInput').value='';
  parts=[null,null,null];step=0;group=null;renderWords();draw();
  feedback(mode+'Feedback','');
@@ -605,14 +608,14 @@ function updateSpokenSource(){
 }
 $('source').onclick=()=>{spokenSource=spokenSource==='analog'?'digital':'analog';updateSpokenSource()};
 ['free','set','digital','spoken'].forEach(m=>$('tab-'+m).addEventListener('click',()=>pick(m)));
-$('am').onclick=()=>setTime(current%720);$('pm').onclick=()=>setTime(current%720+720);
+['am','pm'].forEach((id,i)=>$(id).onclick=()=>{if(mode==='set'){chosenHalf=i;feedback('setFeedback','')}setTime(current%720+i*720)});
 $('hm').onclick=()=>setTime(current-60);$('hp').onclick=()=>setTime(current+60);
 $('m5').onclick=()=>setTime(current-5);$('p5').onclick=()=>setTime(current+5);$('m1').onclick=()=>setTime(current-1);$('p1').onclick=()=>setTime(current+1);
 $('jump').onclick=()=>setTime(current-current%60+30);$('random').onclick=()=>setTime(randomTime());['showDigital','showSpeech','show12'].forEach(id=>$(id).onchange=draw);
 $('notation').onclick=()=>{setKind=setKind==='digital'?'spoken':'digital';draw()};
 $('precise').onclick=()=>{const el=$('precise');el.setAttribute('aria-expanded',String(el.getAttribute('aria-expanded')!=='true'))};
 $('setNew').onclick=newExercise;$('digitalNew').onclick=newExercise;$('spokenNew').onclick=newExercise;
-$('setCheck').onclick=()=>{const minutes=current%60===target%60,hr=Math.floor(current/60)%12===Math.floor(target/60)%12,half=Math.floor(current/720)===Math.floor(target/720),ok=current===target;
+$('setCheck').onclick=()=>{if(chosenHalf===null){feedback('setFeedback','Kies eerst AM of PM.');return}const minutes=current%60===target%60,hr=Math.floor(current/60)%12===Math.floor(target/60)%12,half=Math.floor(current/720)===Math.floor(target/720),ok=current===target;
  award(ok);feedback('setFeedback',ok?'✓ Helemaal goed!':!hr&&!minutes?'Bekijk beide wijzers nog eens.':!minutes?'Controleer de minutenwijzer.':!hr?'Controleer de urenwijzer.':!half?'De wijzers kloppen. Kies de juiste AM/PM.':'Probeer het nog eens.',ok)};
 $('digitalCheck').onclick=()=>{const h=$('hourInput').value.trim(),m=$('minuteInput').value.trim();if(!/^\d{1,2}$/.test(h)||!/^\d{1,2}$/.test(m)||Number(h)>23||Number(m)>59){feedback('digitalFeedback','Vul een geldig uur (0–23) en minuten (0–59) in.');return}
  const hh=Math.floor(current/60),mm=current%60,ok=Number(h)===hh&&Number(m)===mm;award(ok);
