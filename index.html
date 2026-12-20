@@ -434,17 +434,95 @@ body[data-mode=set] #moveBtns{grid-template-columns:repeat(3,minmax(0,1fr))}
 @keyframes blinkTime{65%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.timeCaret{animation:none}}
 }
-</style></head>
-<body><main>
+#digitalPanel .answerline{position:relative;container-type:inline-size;display:block;width:min(100%,290px);justify-self:center;padding:0;margin:30px 0 15px}
+#entryFace.flip{margin:0 auto}
+#digitalPanel .answerline label{position:absolute;top:2.4cqw;width:42cqw;height:34cqw;left:5.4cqw;display:block;text-align:center;line-height:24px;transform:none;font-size:15px}
+#digitalPanel .answerline label:last-child{left:52.6cqw}
+#digitalPanel .answerline label{color:transparent}
+#digitalPanel .answerline label:before{content:attr(data-caption);position:absolute;bottom:calc(100% + 4cqw);left:0;width:100%;color:#47516a}
+#digitalPanel .answerline label input{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;border-radius:3cqw;background:transparent;color:transparent;-webkit-text-fill-color:transparent;font:700 29cqw Arial,sans-serif;letter-spacing:-1cqw;outline:none;box-shadow:none}
+#digitalPanel .answerline label input:focus{box-shadow:inset 0 0 0 2px #98c5ff}
+#digitalPanel .answerline input::selection{background:#88bbff66;color:transparent}
+.timeCaret{pointer-events:none}
+@media(forced-colors:active){#digitalPanel .answerline label input{background:Canvas;color:CanvasText;-webkit-text-fill-color:CanvasText}#digitalPanel .answerline label input:focus{outline:2px solid Highlight}}
+</style><style>
+#raceStart{width:100%;margin-bottom:18px;background:#414c68;color:white}
+#hunt{width:min(94vw,700px);background:#faf9f6;max-height:92dvh;overflow:auto;padding:clamp(14px,3vw,30px);font-size:15px}
+#hunt h2,#hunt h3{margin:0}
+#hunt button,#hunt select,#raceBar button{font:inherit;font-weight:600;min-height:40px;padding:8px 12px;border-radius:11px;border:1px solid #d5dae5;background:white;color:#252c49}
+#hunt button:hover:not(:disabled){border-color:#414c68}
+#hunt [aria-pressed=true],#hunt .primary{background:#414c68;color:white}
+#hunt select{max-width:100%}
+#hunt button:disabled{opacity:.62;cursor:default}
+.hrow,.key,.ticks{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#hunt .hrow{margin:14px 0}
+#hunt .hrow:first-child{margin-top:0}
+#hunt small,.key{font-size:13px;font-weight:500;color:#505d74}
+.tracks,.levels{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.tracks{margin-top:20px;grid-template-columns:repeat(4,1fr)}
+#hunt .levels button{display:flex;align-items:center;text-align:left;gap:12px;min-height:62px}
+.levels small{display:block;margin-bottom:3px}
+.orb{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:middle;flex:none}
+.key{margin-top:20px}.key i{margin-right:5px}
+#hunt table{width:100%;border-collapse:collapse;font-size:14px}
+#hunt td,#hunt th{text-align:center;border-bottom:1px solid #dde1eb}
+#hunt tr>:first-child{text-align:left}
+#hunt td button{border:0;background:none}
+#hunt details{line-height:1.55}#hunt summary{font-weight:bold;cursor:pointer}
+.rings{display:flex;text-align:center;justify-content:space-around;font-size:14px;margin:26px 0}
+.rings b,.rings span{display:grid;place-items:center;border-radius:100%}
+.rings b{width:min(22vw,104px);aspect-ratio:1;margin:0 auto 10px;font-size:23px}
+.rings span{width:82%;height:82%;background:#faf9f6}
+#raceBar{margin:16px 0;font-size:15px}.ticks{margin-top:10px;gap:5px}.ticks i{height:6px;border-radius:6px;flex:1}
+.racing #source,.racing #notation{visibility:hidden}.racing .actions button:disabled{opacity:.48}
+@media(max-width:570px){.tracks{grid-template-columns:1fr 1fr}.levels{grid-template-columns:1fr}#hunt table{font-size:11px}#hunt td button{padding:4px 7px}.key{display:grid;grid-template-columns:1fr 1fr}}
+@media print{body:has(#hunt[open]) main{display:none}#hunt[open]{position:static;width:100%;max-height:none;overflow:visible;print-color-adjust:exact}#hunt .hrow button,#hunt .hrow:last-child{display:none}#hunt::backdrop{background:white}}
+#hunt .coach{background:#e6eef8;padding:14px;border-radius:12px}#hunt #who{flex:1;width:auto;min-width:120px}#hunt .hrow{margin:10px 0}#hunt .levels button{min-height:56px}#hunt .levels small{font-size:12px}
+</style>
+<style>
+#sheet{display:none}#helpH{width:100%;margin-bottom:8px;font-size:14px}#hunt article{line-height:1.55}#hunt article h3{margin-top:20px}#restore{max-width:100%}#hunt hr{border:0;border-top:1px solid #d5dae5;margin:20px 0}
+@media print{
+@page{size:A4 portrait;margin:14mm}
+body.printing>*:not(#sheet),body.printing #hunt[open]{display:none!important}
+body.printing #hunt::backdrop{display:none!important}
+body.printing{background:white!important;display:block!important;margin:0;padding:0;overflow:visible}
+.printing #sheet{display:block;color:#222b43;font:11pt/1.4 Arial,sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+#sheet h1{font-size:21pt;padding:0;border:0;margin:10pt 0;overflow-wrap:anywhere}#sheet h3{margin:12pt 0 4pt}#sheet p{margin:6pt 0}#sheet table{width:100%;border-collapse:collapse;font-size:9pt}#sheet td,#sheet th{padding:5pt 2pt;text-align:left;border-bottom:1px solid #ccd3de}#sheet .orb{width:9pt;height:9pt}#sheet tr,#sheet p{break-inside:avoid}
+}</style><style>
+.extras{margin-top:16px;padding-top:16px;border-top:1px solid var(--edge)}
+#menu #raceStart{margin:0 0 8px;min-height:44px}
+#menu #helpH{margin:0;background:transparent;border:0}
+#hunt:has(#playH){display:flex;flex-direction:column;overflow:hidden;padding-bottom:14px}
+#hunt:not([open]){display:none!important}
+#hunt:has(#playH)>:not(.levels){flex:none}
+#hunt .levels{overflow-y:auto;min-height:0;padding:3px;scroll-padding:5px;grid-auto-rows:max-content}
+#hunt .levels [aria-pressed=true]{background:#e8eef6;color:#252c49;box-shadow:inset 0 0 0 2px #414c68;border-color:transparent}
+#hunt .levels [aria-pressed=true]:after{content:"✓";margin-left:auto}
+#hunt .levels button{min-height:54px;padding:6px 10px}
+#hunt .playrow{display:flex;align-items:center;gap:14px;margin-top:14px;border-top:1px solid #d5dae5;padding-top:12px}
+#hunt #playH{flex:1;min-width:170px;height:46px;font-weight:700;font-size:17px}
+.playrow small{max-width:230px}
+#hunt:has(#playH) .key{margin-top:10px}
+#hunt:has(#playH) p{margin:10px 0}
+#hunt #who{appearance:none;height:40px;padding-right:25px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12'%3E%3Cpath d='M2 3l6 6 6-6' fill='none' stroke='%23414c68' stroke-width='2'/%3E%3C/svg%3E") right 8px center no-repeat}
+@media(max-width:570px),(max-height:620px){
+#hunt:has(#playH){display:block;overflow:auto;padding-bottom:0}
+#hunt .levels{overflow:visible}
+#hunt .playrow{position:sticky;bottom:0;background:#faf9f6;padding:10px 0}
+.playrow small{display:none}
+#hunt:has(#playH){scroll-padding-bottom:72px}
+}
+@media(min-width:571px) and (max-height:820px){#hunt:has(#playH){padding-top:14px;max-height:96dvh}#hunt:has(#playH) .tracks{margin-top:10px}#hunt:has(#playH) .hrow{margin-bottom:5px}#hunt .levels button{min-height:50px}#hunt .levels{gap:6px}} </style></head>
+<body><div id="sheet"></div><dialog id="hunt"></dialog><main>
 <header><b>KEERPUNT</b><h1>Oefenklok</h1><button id="sound" role="switch" aria-checked="false">Geluid<i></i></button><button id="choose">Kies oefening</button></header>
 <dialog id="menu" aria-labelledby="menuTitle"><h2 id="menuTitle">Wat wil je doen?</h2><nav class="tabs" aria-label="Oefenvorm">
 <button id="tab-free" class="active">Instructieklok</button><button id="tab-set">Wijzers zetten</button><button id="tab-digital">Tijd invullen</button><button id="tab-spoken">Tijd in woorden</button>
 </nav>
 <div class="levelbar"><label for="level">Niveau</label><select id="level">
 <option value="1">1 · Hele en halve uren</option><option value="2">2 · Ook kwartieren</option><option value="3">3 · Per vijf minuten</option><option value="4">4 · Per minuut</option></select></div>
-<div class="actions"><button id="closeMenu">Annuleren</button><button id="begin" class="primary">Start</button></div></dialog>
+<div class="actions"><button id="closeMenu">Annuleren</button><button id="begin" class="primary">Start</button></div><div class="extras"><button id="raceStart">Recordjacht</button><button id="helpH">Uitleg voor leerling en leerkracht</button></div></dialog>
 
-<div class="layout">
+<div id="raceBar" hidden></div><div class="layout">
 <div class="left">
 
 <div class="days" aria-label="Dagdelen">
@@ -483,7 +561,9 @@ body[data-mode=set] #moveBtns{grid-template-columns:repeat(3,minmax(0,1fr))}
 <div id="setControls"></div>
 <div class="actions"><button id="setCheck" class="primary">Controleer</button><button id="setNew">Nieuwe tijd</button></div>
 <div id="setFeedback" class="feedback" aria-live="polite"></div></section>
-<section id="digitalPanel" class="card hidden"><div class="taskhead"><h2>Vul de digitale tijd in</h2></div><p class="prompt">Gebruik de 24-uursklok. Let op het dagdeel.</p><div class="answerline mt"><label>Uren<input id="hourInput" type="text" inputmode="numeric" autocomplete="off" maxlength="2" ></label><span class="colon">:</span><label>Minuten<input id="minuteInput" type="text" inputmode="numeric" autocomplete="off" maxlength="2" ></label></div><div class="actions"><button id="digitalCheck" class="primary">Controleer</button><button id="digitalNew">Nieuwe tijd</button></div><div id="digitalFeedback" class="feedback" aria-live="polite">Kijk goed naar beide wijzers.</div></section>
+<section id="digitalPanel" class="card hidden"><div class="taskhead"><h2>Vul de digitale tijd in</h2></div><p class="prompt">Gebruik de 24-uursklok. Let op het dagdeel.</p><div class="answerline mt"><div id="entryFace" class="flip" aria-hidden="true"></div>
+<label data-caption="Uren"><input aria-label="Uren" id="hourInput" type="text" inputmode="numeric" autocomplete="off" maxlength="2"></label>
+<label data-caption="Minuten"><input aria-label="Minuten" id="minuteInput" type="text" inputmode="numeric" autocomplete="off" maxlength="2"></label></div><div class="actions"><button id="digitalCheck" class="primary">Controleer</button><button id="digitalNew">Nieuwe tijd</button></div><div id="digitalFeedback" class="feedback" aria-live="polite">Kijk goed naar beide wijzers.</div></section>
 <section id="spokenPanel" class="card hidden"><div class="taskhead"><h2>Hoe zeg je deze tijd?</h2><button id="source">Digitale klok</button></div>
 <p class="prompt">Maak de zin af. Tik op een woord om het te wijzigen.</p>
 <div id="sentence"></div><div id="choices"></div><div class="actions"><button id="spokenCheck" class="primary">Controleer</button><button id="spokenNew">Nieuwe tijd</button></div><div id="spokenFeedback" class="feedback" aria-live="polite">Gebruik de klok én de dagdeel-pictogrammen.</div>
@@ -491,7 +571,7 @@ body[data-mode=set] #moveBtns{grid-template-columns:repeat(3,minmax(0,1fr))}
 <div id="roundBar" hidden><span id="roundCount"></span><button id="finish"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V3h8l1 2h5v8h-6l-1-2H3"/></svg>Ronde afsluiten</button></div><dialog id="result"><h2>Jouw ronde</h2><div id="totals"></div><div class="actions"><button id="back">Naar de klok</button><button class="primary" id="again">Nieuwe ronde</button></div></dialog><section id="infoPanel" class="card"><div class="label">Oefenhulp</div><div id="info" class="smallnote mt">Sleep de wijzers, kies AM of PM en zie de digitale en uitgesproken tijd veranderen.</div><div id="score" class="score mt hidden"></div></section>
 </div>
 </div>
-<footer><strong>© 2026 Bart Vermeulen | KEERPUNT | Versie 4.9</strong><p>Ontwikkeld voor het basisonderwijs. Vrij te gebruiken voor educatieve, niet-commerciële doeleinden. Zonder voorafgaande toestemming is commerciële exploitatie, wijziging of herpublicatie niet toegestaan, voor zover wettelijk toegestaan. Alle rechten voorbehouden.</p></footer>
+<footer><strong>© 2026 Bart Vermeulen | KEERPUNT | Versie 5.2</strong><p>Ontwikkeld voor het basisonderwijs. Vrij te gebruiken voor educatieve, niet-commerciële doeleinden. Zonder voorafgaande toestemming is commerciële exploitatie, wijziging of herpublicatie niet toegestaan, voor zover wettelijk toegestaan. Alle rechten voorbehouden.</p></footer>
 </main>
 <script>
 let ac, audible=false;
@@ -527,6 +607,7 @@ function fx(kind){
  if(kind==='am'||kind==='pm'){
  const up=kind==='pm';note(0,up?520:740,.062,.032);note(.038,up?740:520,.085,.025)
  }
+ else if(kind==='record'){[523,659,784,1046].forEach((f,i)=>note(i*.085,f,.33,.027))}
  else if(kind==='good'){note(0,659,.25,.033);note(.095,880,.33,.026)}
  else if(kind==='flip'){note(.17,3300,.055,.085,true);note(.23,1450,.078,.115,true);note(.23,510,.05,.024)}
  else{const hour=kind==='hour';note(0,hour?940:2150,.04,.07,true);note(.002,hour?375:785,hour?.095:.043,.023)}
@@ -568,7 +649,7 @@ function flipTime(value,id='digitalPromptTime'){
  el.append(p);return p
  }
  page(next,false);page(next,true);
- if(!old||drag||!face.offsetWidth||matchMedia('(prefers-reduced-motion: reduce)').matches||!el.animate)return;
+ if((id==='entryFace'?next.length!==2:!old)||drag||!face.offsetWidth||matchMedia('(prefers-reduced-motion: reduce)').matches||!el.animate)return;
  fx('flip');const bottom=page(old,true),front=page(old,false),back=page(next,true);
  front.animate([{transform:'rotateX(0)'},{transform:'rotateX(-90deg)'}],{duration:195,easing:'ease-in',fill:'forwards'});
  const a=back.animate([{transform:'rotateX(90deg)'},{transform:'rotateX(0)'}],{duration:230,delay:195,easing:'ease-out',fill:'both'});
@@ -643,7 +724,7 @@ function feedback(id,msg,good=false){const el=$(id);el.textContent=good&&entry?.
 let record=[],entry=null;
 function resetAnswer(){entry=null}
 function award(ok){if(ok)fx('good');
- if(!entry){entry={status:ok?0:2};record.push(entry)}
+ if(game){queueMicrotask(()=>mark(ok));return}if(!entry){entry={status:ok?0:2};record.push(entry)}
  else if(ok&&entry.status===2)entry.status=1;
  $(mode+'Feedback').after($('roundBar'));
  $('roundCount').textContent=record.length+(record.length===1?' opdracht':' opdrachten')+' gedaan';
@@ -655,9 +736,13 @@ $('finish').onclick=()=>{
 };
 $('again').onclick=()=>{$('result').close();switchMode(mode)};
 $('back').onclick=()=>{$('result').close();switchMode('free')};
-function newExercise(){target=randomTime();chosenHalf=null;current=mode==='set'?0:target;
- resetAnswer();$('hourInput').value='';$('minuteInput').value='';
- parts=[null,null,null];step=0;group=null;renderWords();draw();
+function entryDraw(){flipTime($('hourInput').value+':'+$('minuteInput').value,'entryFace')}
+for(const id of ['hourInput','minuteInput'])$(id).addEventListener('input',e=>{
+ const f=e.target;f.value=f.value.replace(/[^0-9]/g,'').slice(0,2);entryDraw()
+});
+function newExercise(){target=game?game.list[game.n].t:randomTime();chosenHalf=null;current=mode==='set'?0:target;
+ resetAnswer();$('hourInput').value='';$('minuteInput').value='';entryDraw();
+ parts=game&&L===0?[0,null,null]:[null,null,null];step=game&&L===0?1:0;group=null;renderWords();draw();
  feedback(mode+'Feedback','');
 }
 function switchMode(next){$('menu').close();if(mode===next&&mode==='free')return;record=[];$('roundBar').hidden=true;$('score').classList.add('hidden');mode=next;setup();for(const m of ['free','set','digital','spoken']){$('tab-'+m).classList.toggle('active',m===mode);$(m==='free'?'freePanel':m+'Panel').classList.toggle('hidden',m!==mode)}
@@ -780,7 +865,7 @@ function renderWords(){
   const v=parts[i];add(line,v===null?'':i===0?phrase(v):i===1?hours[v]:phases[v],()=>{step=i;group=null;renderWords()},step===i);
   const slot=line.lastElementChild;
   slot.setAttribute('aria-label',titles[i]+(v===null?' kiezen':': '+slot.textContent+' wijzigen'));
-  slot.disabled=v===null&&i!==parts.indexOf(null);
+  slot.disabled=!!(game&&L===0&&i===0)||v===null&&i!==parts.indexOf(null);
   slot.classList.toggle('blank',v===null);
  }
  function choose(v){
@@ -821,6 +906,232 @@ function choosePanel(id){
  }
 }
 for(const b of barButtons)b.onclick=()=>choosePanel(b.getAttribute('aria-expanded')==='true'?'':b.getAttribute('aria-controls'));
+const skills=['digital','set','spoken','mix'], labels=['Klokkijken','Klok zetten','Tijd in woorden','Alles door elkaar'],
+titles=['Hele uren','Hele en halve uren','Kwartieren','Rond het hele uur','Rond het halve uur','Alle vijfminutentijden','Minuten rond het hele uur','Minuten rond het halve uur','Alle minuten','Dagdelen en uurgrenzen'],
+colors=['#CDD4DF','#739DE2','#51B597','#9980D2'],states=['Nog niet geoefend','In ontwikkeling','Beheerst','Geautomatiseerd'],
+dbkey='keerpunt.clock.race1',panel=$('hunt');
+let db={id:0,users:[{name:'Speler 1',runs:[]}]},volatile=false,game=null,k=0,L=0;
+try{db=JSON.parse(localStorage.getItem(dbkey))||db}catch{volatile=true}
+function save(){try{localStorage.setItem(dbkey,JSON.stringify(db))}catch{volatile=true}}
+const player=()=>db.users[db.id],historyOf=(i,j)=>player().runs.filter(r=>r.k===i&&r.L===j),
+best=a=>Math.min(...a.filter(r=>r.s===10).map(r=>r.t)),passed=a=>a.some(r=>r.s>=9),
+duration=t=>isFinite(t)?Math.floor(t/60000)+':'+pad(Math.floor(t/1000)%60)+','+Math.floor(t/100)%10:'—',
+limits=[60,120,150,110];
+function mastery(a,i){
+ if(!a.length)return 0;
+ const days=new Set();
+ for(const r of a.slice().reverse()){
+ if(r.s<9)break;
+ days.add(r.d)
+ }
+ if(days.size<2)return 1;
+ const fast=new Set();
+ for(const r of a.slice().reverse()){
+ if(r.s!==10||r.t>1000*limits[i])break;
+ fast.add(r.d)
+ }
+ return fast.size>=3?3:2
+}
+const dot=n=>'<i class="orb" style="background:'+colors[n]+'" role="img" aria-label="'+states[n]+'" title="'+states[n]+'"></i>',
+legend=()=>'<div class="key">'+states.map((s,i)=>'<span>'+dot(i)+s+'</span>').join('')+'</div>',
+warning=()=>'<small>'+(volatile?'Opslaan lukt niet. Resultaten blijven alleen in dit venster.':'Profielen blijven in deze browser op dit apparaat. Gebruik een bijnaam.')+'</small>';
+function show(title,html,close){
+ panel.innerHTML='<div class="hrow"><h2>'+title+'</h2><button id="leaveH">Sluiten</button></div>'+html;
+ panel.oncancel=e=>{e.preventDefault();close()};$('leaveH').onclick=close;
+ if(!panel.open)panel.showModal();panel.scrollTop=0
+}
+function exitHub(){panel.close();$('menu').showModal()}
+const selection=new WeakMap();
+function hub(){
+ if(!selection.has(player()))selection.set(player(),[]);
+ const saved=selection.get(player());
+ const last=player().runs.filter(r=>r.k===k).at(-1);
+ L=saved[k]??(last?Math.min(9,last.L+Number(last.s>=9)):0);
+ show('Recordjacht','<div class="hrow"><select aria-label="Speler" id="who"></select><button id="addH">+ Speler</button><button id="reportH">Resultaten</button></div>'+warning()+
+ '<div class="tracks">'+labels.map((v,i)=>'<button data-track="'+i+'" aria-pressed="'+(i===k)+'">'+v+'</button>').join('')+'</div><p>Kies een level. Je kunt op elk level beginnen.</p><div class="levels">'+titles.map((v,j)=>{
+ const a=historyOf(k,j),s=mastery(a,k);
+ return '<button data-level="'+j+'" aria-pressed="'+(L===j)+'" >'+dot(s)+'<span><small>Level '+(j+1)+(a.length?' · Beste score '+Math.max(...a.map(r=>r.s))+'/10':'')+'</small>'+v+'</span></button>'
+ }).join('')+'</div>'+legend()+'<div class="playrow"><small>10 opdrachten · 9 direct goed om te slagen · 10 voor een record</small><button class="primary" id="playH"></button></div>',exitHub);
+ db.users.forEach((u,i)=>$('who').add(new Option(u.name,i,false,i===db.id)));
+ $('who').onchange=e=>{db.id=+e.target.value;save();hub()};
+ $('addH').onclick=()=>{let name=prompt('Kies een bijnaam')?.trim().slice(0,22);if(!name)return;
+ if(db.users.some(u=>u.name.toLowerCase()===name.toLowerCase()))return alert('Deze naam bestaat al.');
+ db.id=db.users.push({name,runs:[]})-1;save();hub()};
+ $('reportH').onclick=report;
+ panel.querySelectorAll('[data-track]').forEach(b=>b.onclick=()=>{k=+b.dataset.track;hub()});
+ const cards=panel.querySelectorAll('[data-level]');
+ function selectLevel(j){
+ L=j;saved[k]=j;
+ cards.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===j)));
+ $('playH').textContent='Speel level '+(j+1)
+ }
+ cards.forEach((b,j)=>b.onclick=()=>selectLevel(j));
+ selectLevel(L);$('playH').onclick=launch
+}
+function report(){
+ show('Voortgang','<h3 id="uname"></h3><table><thead><tr><th>Level</th>'+['Lezen','Zetten','Woorden','Mix'].map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+titles.map((v,j)=>'<tr><td>'+(j+1)+' · '+v+'</td>'+skills.map((_,i)=>{
+ const a=historyOf(i,j);return '<td><button data-cell="'+i+'-'+j+'" aria-label="'+labels[i]+' '+v+' '+states[mastery(a,i)]+'">'+dot(mastery(a,i))+'</button></td>'
+ }).join('')+'</tr>').join('')+'</tbody></table>'+legend()+'<p>Tik op een bol voor scores en tijden. Elke kolom telt apart.</p><details><summary>Hoe werkt de beoordeling?</summary>Groen vraagt minimaal 9/10 op twee verschillende oefendagen, zonder lagere score tussendoor. Paars vraagt foutloze rondes op drie oefendagen binnen respectievelijk 60, 120, 150 en 110 seconden. Dit zijn voorlopige spelgrenzen. Een lagere score onderbreekt de reeks. Alle levels zijn vrij te kiezen. Overgeslagen levels blijven grijs.</details><div class="hrow"><button id="dataH">Gegevens</button><button id="printH">Afdrukken</button><button class="primary" id="returnH">Naar levels</button></div>',hub);
+ $('uname').textContent=player().name;$('printH').onclick=printReport;$('dataH').onclick=dataHub;$('returnH').onclick=hub;
+ panel.querySelectorAll('[data-cell]').forEach(b=>b.onclick=()=>{
+ [k,L]=b.dataset.cell.split('-').map(Number);const a=historyOf(k,L);
+ show(labels[k],'<h3>'+titles[L]+'</h3><p>'+dot(mastery(a,k))+' '+states[mastery(a,k)]+' · Record '+duration(best(a))+'</p>'+a.slice().reverse().map(r=>'<p>'+r.d+' · '+r.s+'/10 direct goed · '+duration(r.t)+'</p>').join('')+'<button id="returnH">Terug naar overzicht</button>',report);$('returnH').onclick=report
+ })
+}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function plan(){
+ const all=Array.from({length:60},(_,i)=>i),five=all.filter(m=>!(m%5)),odd=all.filter(m=>m%5);
+ const groups=[[0],[30],[15,45],[5,10,50,55],[20,25,35,40],five,odd.filter(m=>m<15||m>45),odd.filter(m=>m>15&&m<45),all,[0,1,2,3,57,58,59]];
+ const pool=shuffle(groups[L]),old=shuffle([...new Set(groups.slice(0,L).flat())]),hs=shuffle(all.slice(0,24)),edge=shuffle([0,5,6,11,12,17,18,23]),mix=shuffle([0,1,2]);
+ return shuffle(Array.from({length:10},(_,i)=>{
+ const h=L===9&&i<8?edge[i]:hs[i],m=L&&i>=7?old[(i-7)%old.length]:pool[i%pool.length];
+ return {t:h*60+m,i:k===3?mix[i%3]:k}
+ }))
+}
+const menuClick=$('choose').onclick;
+$('raceStart').onclick=()=>{$('menu').close();save();hub()};
+$('choose').onclick=()=>game?stopRace():menuClick();
+function stopRace(){if(game.done&&game.n===9)return summary();if(confirm('Ronde stoppen? Deze ronde telt dan niet mee.')){cleanup();hub()}}
+function cleanup(){
+ const g=game;game=null;$('raceBar').hidden=true;document.body.classList.remove('racing');
+ for(const m of skills.slice(0,3)){$(m+'New').textContent='Nieuwe tijd';$(m+'New').disabled=false;$(m+'Panel').inert=false}
+ level=g.level;spokenSource=g.source;setKind=g.kind;switchMode('free')
+}
+function launch(){
+ panel.close();game={list:plan(),rows:[],level,source:spokenSource,kind:setKind,start:performance.now()};
+ spokenSource='analog';setKind='digital';level=L<2?1:L===2?2:L<6?3:4;
+ $('raceBar').hidden=false;document.body.classList.add('racing');question()
+}
+function progress(){
+ const g=game;
+ $('raceBar').innerHTML='<div class="hrow"><b>Recordjacht · '+labels[k]+' · Level '+(L+1)+'</b><span>Opdracht '+(g.n+1)+' van 10</span><button id="quitH">Stop ronde</button></div><div class="ticks">'+g.list.map((_,j)=>'<i style="background:'+(g.rows[j]?(g.rows[j].ok?colors[2]:'#f2bb75'):j===g.n?'#414c68':'#dfe4eb')+'"></i>').join('')+'</div>';
+ $('quitH').onclick=stopRace
+}
+function question(){
+ const g=game;g.n=g.rows.length;g.done=false;g.first=null;
+ switchMode(skills[g.list[g.n].i]);progress();if(g.n&&innerWidth<781)$('raceBar').scrollIntoView();
+ const next=$(mode+'New');next.disabled=true;next.textContent=g.n===9?'Resultaat':'Volgende';
+ if(mode==='digital')$('hourInput').focus({preventScroll:true})
+}
+function mark(ok){
+ const g=game;if(g.done)return;
+ if(!g.first){
+ let reason='';const m=target%60,h=Math.floor(target/60);
+ if(!ok){
+ if(mode==='spoken'){
+ const n=parts[0]==='kwart'?15:parts[0],r=parts[1];
+ const minutes=level<4?n:n==='half'?30:({uur:0,over:n,voor:60-n,'voor half':30-n,'over half':30+n})[r];
+ const hr=level<4?r:r==='uur'?n%12:parts[2];
+ reason=minutes!==m?'Tijd in woorden':hr!==+segments(target).hour?'Uur':'Dagdeel'
+ }
+ else{const a=mode==='digital'?+$('hourInput').value:Math.floor(current/60),b=mode==='digital'?+$('minuteInput').value:current%60;
+ reason=a%12!==h%12?(b!==m?'Beide wijzers':'Uur'):b!==m?'Minuten':'Dagdeel'}
+ }
+ g.first={ok,reason,t:target,i:skills.indexOf(mode)}
+ }
+ if(!ok)return;
+ g.rows.push(g.first);g.done=true;g.end=performance.now();progress();
+ const next=$(mode+'New');next.disabled=false;
+ next.focus({preventScroll:true})
+}
+for(const m of skills.slice(0,3)){
+ $(m+'New').onclick=()=>!game?newExercise():game.done?(game.n===9?summary():question()):null;
+}
+for(const ev of ['click','pointerdown','keydown','beforeinput'])document.addEventListener(ev,e=>{
+ if(game?.done&&!panel.open&&!e.target.closest('#'+mode+'New,header,#raceBar')&&e.key!=='Tab'){e.preventDefault();e.stopImmediatePropagation()}
+},true);
+function advice(errors){
+ if(!errors.length)return '';
+ const counts={};for(const e of errors)counts[e.reason]=(counts[e.reason]||0)+1;
+ const topic=Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0];
+ return '<p class="coach"><b>Oefentip</b><br>'+({
+ 'Minuten':'Tel vanaf de 12 in sprongen van vijf. Tel daarna de losse streepjes.',
+ 'Uur':'Kijk tussen welke uren de kleine wijzer staat. Bij half noem je het volgende uur.',
+ 'Beide wijzers':'Lees eerst het uur af met de kleine wijzer. Tel daarna de minuten met de grote wijzer.',
+ 'Dagdeel':'Kijk naar het dagdeel. Om 12 uur ’s middags begint PM. Om middernacht begint AM.',
+ 'Tijd in woorden':'Bepaal eerst of je voor of over het hele of halve uur zit.'
+ })[topic]+'</p>'
+}
+function summary(){
+ const g=game,a=historyOf(k,L),s=g.rows.filter(r=>r.ok).length,t=Math.round(g.end-g.start),recordNow=s===10&&t<best(a);
+ const r={k,L,s,t,d:new Date().toLocaleDateString('nl-NL'),rows:g.rows};player().runs.push(r);save();a.push(r);
+ if(selection.has(player()))selection.get(player())[k]=Math.min(9,L+Number(s>=9));cleanup();if(recordNow)fx('record');
+ const errors=g.rows.filter(r=>!r.ok),next=s>=9&&L<9;
+ show(recordNow?'Persoonlijk record!':s>=9?'Level gehaald!':'Ronde afgerond',
+ '<p>'+labels[k]+' · Level '+(L+1)+' · '+titles[L]+'</p><div class="rings">'+[s,10-s,titles.filter((_,j)=>passed(historyOf(k,j))).length].map((x,i)=>'<div><b style="background:conic-gradient('+[colors[2],colors[1],colors[3]][i]+' '+x*10+'%,#e9edf3 0)"><span>'+x+'</span></b>'+['Direct goed','Verbeterd','Levels gehaald'][i]+'</div>').join('')+'</div><p>Tijd '+duration(t)+' · Record '+duration(best(a))+'</p><p>'+dot(mastery(a,k))+' '+states[mastery(a,k)]+' · '+new Set(a.map(x=>x.d)).size+(new Set(a.map(x=>x.d)).size===1?' oefendag':' oefendagen')+'</p>'+
+ advice(errors)+(errors.length?'<h3>Nog eens bekijken</h3>'+errors.map(x=>'<p>'+pad(Math.floor(x.t/60))+':'+pad(x.t%60)+' · '+say(x.t)+'<br><small>'+labels[x.i]+' · '+x.reason+'</small></p>').join(''):'<p>Alle tien meteen goed!</p>')+
+ '<div class="hrow"><button id="levelsH">Levels</button><button id="againH">Nog eens</button>'+(next?'<button class="primary" id="nextH">Volgend level</button>':'')+'</div>'+warning(),hub);
+ $('levelsH').onclick=hub;$('againH').onclick=launch;if(next)$('nextH').onclick=()=>{L++;launch()}
+}
+
+const today=()=>new Date().toLocaleDateString('nl-NL');
+function safeText(v){const x=document.createElement('span');x.textContent=v;return x.innerHTML}
+const guideTexts=[
+`<h3>Ontdek de klok</h3><p>Kies <b>Instructieklok</b> en druk op Start. De klok laat zien hoe laat het nu is. Tik op <b>Zet stil</b>. Sleep de lange blauwe wijzer eens van 12 naar 6. Wat doet de korte oranje wijzer?</p>
+<h3>Lees de tijd in drie stappen</h3><ol><li>Kijk naar de kleine wijzer. Welk uur is net begonnen?</li><li>Tel vanaf de 12 met de klok mee. Elk cijfer verder is vijf minuten. Elk klein streepje is één minuut.</li><li>Kijk boven de klok. Is het nacht, ochtend, middag of avond?</li></ol>
+<h3>Probeer het eens</h3><p>Zet de grote wijzer op de 5 en de kleine tussen de 2 en de 3. Kies PM bij <b>Instellen</b>. Het is 14:25. Nog vijf minuten tot half drie. Je zegt <b>vijf voor half drie ’s middags</b>.</p><p>Kies <b>Weergave</b> en verberg de tijd in woorden. Zeg de tijd hardop. Zet de woorden weer aan om jezelf te controleren.</p>
+<h3>Zelf oefenen</h3><p>Ga naar <b>Kies oefening</b>. Bij Tijd invullen typ je uren en minuten. Bij Wijzers zetten sleep je de wijzers en kies je AM of PM. Bij Tijd in woorden tik je de zin bij elkaar. Tik op een woord om het te veranderen.</p>
+<h3>Recordjacht</h3><p>Kies je bijnaam, een onderdeel en een level. Je mag op elk level beginnen. Druk op <b>Speel level</b> en maak tien opdrachten. Je mag een fout verbeteren. Negen meteen goed? Dan heb je het level gehaald. Alle tien meteen goed? Dan telt je tijd mee voor je record. Eerst goed kijken, dan pas sneller!</p>`,
+`<h3>Voordoen met de instructieklok</h3><p>Zet de klok stil. Laat via <b>Weergave</b> eerst alleen de wijzerplaat zien. Vraag welke kant de wijzers op bewegen. Draai de minutenwijzer één rondje. Laat leerlingen voorspellen waar de urenwijzer uitkomt. Gebruik <b>Instellen → Precies instellen</b> voor stappen van één uur, vijf minuten of één minuut.</p>
+<h3>Samen redeneren</h3><p>Zet de 24-uursnotatie en Tijd in woorden aan. Open <b>Tijdlijn</b>. Vergelijk 14:25, 14:30 en 14:35. Vraag waarom we bij alle drie de tijden ‘drie’ zeggen. Vergelijk daarna 02:35 met 14:35. Welke aanwijzing heb je naast de wijzers nodig?</p>
+<h3>Zelfstandig oefenen</h3><p>Begin met aflezen, laat daarna dezelfde tijd zetten en verwoorden. Bouw op van hele en halve uren via kwartieren en vijfminutentijden naar losse minuten. Laat een leerling bij een fout hardop uitleggen hoe die tot het antwoord kwam.</p>
+<h3>Resultaten interpreteren</h3><p>Kies bij Recordjacht per onderdeel een passend instaplevel. Overgeslagen levels blijven grijs. Alleen afgeronde rondes uit Recordjacht worden bewaard. De drie onderdelen en de mix tellen apart. Een correctie telt als verbeterd. De tijd loopt tijdens de hele ronde tot het laatste juiste antwoord, inclusief lezen en bedienen.</p><p>Grijs is nog niet geoefend. Blauw is in ontwikkeling. Groen vraagt minimaal 9/10 op twee verschillende oefendagen zonder lagere score tussendoor. Paars vraagt 10/10 op drie verschillende oefendagen binnen de spelgrens zonder onderbreking van de reeks.</p>
+<p>Spelgrenzen per ronde zijn 60 seconden voor lezen, 120 voor zetten, 150 voor woorden en 110 voor de mix. Gebruik ze als indicatie. Bespreek de aanpak van de leerling ook zonder tijdsdruk.</p>
+<h3>Bewaren en meenemen</h3><p>Kies Recordjacht → Resultaten. Druk het leerlingrapport af of kies Bewaar als PDF in het afdrukvenster. Bij Gegevens kun je scores exporteren en een back-up terugzetten. Gebruik bijnamen. Op een gedeeld apparaat kan iedereen de profielen bekijken. Bewaar bestanden op een afgeschermde plek.</p>`];
+function guide(i){
+ show('Uitleg','<div class="hrow"><button id="kid" aria-pressed="'+(!i)+'">Leerling</button><button id="adult" aria-pressed="'+!!i+'">Leerkracht</button><button id="paper">Afdrukken</button></div><article>'+guideTexts[i]+'</article>',exitHub);
+ $('kid').onclick=()=>guide(0);$('adult').onclick=()=>guide(1);$('paper').onclick=()=>paper(i?'Uitleg voor de leerkracht':'Uitleg voor de leerling',guideTexts[i])
+}
+$('helpH').onclick=()=>{$('menu').close();guide(0)};
+function paper(title,html){
+ const sheet=$('sheet');
+ sheet.innerHTML='<b>KEERPUNT　 /　 Oefenklok</b><h1>'+safeText(title)+'</h1>'+html+'<p>© 2026 Bart Vermeulen | KEERPUNT | Versie 5.2</p>';
+ document.body.classList.add('printing');window.print()
+}
+window.addEventListener('afterprint',()=>{document.body.classList.remove('printing');$('sheet').replaceChildren()});
+function printReport(){
+ const runs=player().runs;
+ paper('Voortgang van '+player().name,'<p>'+today()+' · '+runs.length+' rondes · '+runs.reduce((sum,r)=>sum+r.s,0)+' van '+runs.length*10+' meteen goed</p><table><tr><th>Level</th>'+labels.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+titles.map((v,j)=>'<tr><td>'+(j+1)+' · '+v+'</td>'+skills.map((_,i)=>{
+ const a=historyOf(i,j),m=mastery(a,i);return '<td>'+dot(m)+' '+['—','Ontwikkeling','Beheerst','Automatisch'][m]+(a.length?'<br>'+a.at(-1).s+'/10':'')+'</td>'
+ }).join('')+'</tr>').join('')+'</table><p>De score is die van de laatste ronde. Een streepje betekent nog niet geoefend.</p><h3>Laatste vijf rondes</h3>'+ (runs.length?runs.slice(-5).reverse().map(r=>'<p>'+safeText(r.d)+' · '+labels[r.k]+' · Level '+(r.L+1)+' · '+r.s+'/10 direct goed · '+duration(r.t)+'</p>').join(''):'<p>Nog geen rondes afgerond.</p>')+(runs.length?advice(runs.at(-1).rows.filter(x=>!x.ok)):'')+'<p>Beheerst vanaf 9/10 op twee oefendagen. Automatisch bij foutloze rondes binnen de spelgrens op drie oefendagen. Dit zijn spelindicaties.</p>')
+}
+function download(ext,data){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:ext==='csv'?'text/csv;charset=utf-8':'application/json'}));a.download='Recordjacht-'+today()+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+function csv(users){
+ const lines=[['Speler','Datum','Onderdeel','Level','Leerdoel','Direct goed van 10','Verbeterd','Tijd (ms)','Huidige status','Persoonlijk record (ms)','Aandachtspunten']];
+ for(const u of users){
+ const buckets=new Map();
+ for(const r of u.runs){const key=r.k*10+r.L;if(!buckets.has(key))buckets.set(key,[]);buckets.get(key).push(r)}
+ const stats=new Map([...buckets].map(([key,a])=>[key,[states[mastery(a,a[0].k)],isFinite(best(a))?best(a):'']]));
+ for(const r of u.runs)lines.push([u.name,r.d,labels[r.k],r.L+1,titles[r.L],r.s,10-r.s,r.t,...stats.get(r.k*10+r.L),r.rows.filter(x=>!x.ok).map(x=>labels[x.i]+' '+pad(Math.floor(x.t/60))+':'+pad(x.t%60)+' '+x.reason).join(' | ')])
+ }
+ if(lines.length===1)return alert('Er zijn nog geen afgeronde rondes.');
+ download('csv','\ufeff'+lines.map(line=>line.map(v=>'"'+String(v).replace(/^\s*[=+@-]/,"'$&").replaceAll('"','""')+'"').join(';')).join('\r\n'))
+}
+function valid(u){
+ const int=(x,n)=>Number.isInteger(x)&&x>=0&&x<n;
+ return typeof u.name==='string'&&u.name.trim()&&u.name.length<=60&&Array.isArray(u.runs)&&u.runs.every(r=>int(r.k,4)&&int(r.L,10)&&int(r.t,Number.MAX_SAFE_INTEGER)&&typeof r.d==='string'&&/^[0-9. /-]{6,12}$/.test(r.d)&&Array.isArray(r.rows)&&r.rows.length===10&&r.rows.every(x=>typeof x.ok==='boolean'&&int(x.i,3)&&int(x.t,1440)&&['','Beide wijzers','Tijd in woorden','Dagdeel','Minuten','Uur'].includes(x.reason))&&r.s===r.rows.filter(x=>x.ok).length)
+}
+function dataHub(){
+ show('Gegevens','<h3>'+safeText(player().name)+'</h3><p>CSV bevat één rij per afgeronde ronde. Met een JSON-back-up kun je alle opgeslagen rondes en records terugzetten.</p><label>Export voor <select id="scope"><option>Deze speler</option><option>Alle spelers</option></select></label><div class="hrow"><button id="excel">CSV voor Excel</button><button id="backup">Back-up maken</button></div><hr><h3>Back-up terugzetten</h3><p>Profielen worden toegevoegd. Bij gelijke namen krijgt de kopie een volgnummer.</p><input type="file" id="restore" accept=".json"><p role="status" id="notice"></p>'+warning()+'<div class="hrow"><button id="toReport">Terug naar resultaten</button></div>',report);
+ const scope=()=>$('scope').selectedIndex?db.users:[player()];
+ $('excel').onclick=()=>csv(scope());$('backup').onclick=()=>download('json',JSON.stringify({format:'keerpunt.clock.1',users:scope()}));$('toReport').onclick=report;
+ $('restore').onchange=async e=>{
+ const file=e.target.files[0],notice=$('notice');if(!file)return;e.target.value='';
+ try{
+ const obj=JSON.parse(await file.text());
+ if(obj.format!=='keerpunt.clock.1'||!Array.isArray(obj.users)||!obj.users.length||!obj.users.every(valid))throw Error();
+ if(!notice.isConnected||!confirm(obj.users.length+' profiel(en) toevoegen?'))return;
+ const users=db.users.slice(),names=new Set(users.map(u=>u.name.toLowerCase()));
+ for(const u of obj.users){let name=u.name,n=2;while(names.has(name.toLowerCase()))name=u.name.slice(0,42)+' ('+n+++')';names.add(name.toLowerCase());users.push({name,runs:u.runs})}
+ const next={id:db.users.length,users};
+ try{localStorage.setItem(dbkey,JSON.stringify(next))}catch{notice.textContent='Opslaan lukt niet. Er is niets gewijzigd.';return}
+ db=next;volatile=false;hub()
+ }catch{notice.textContent='Ongeldige back-up. Kies een JSON-bestand van de Oefenklok.'}
+ }
+}
+
 choosePanel('');setup();setInterval(tick,1000);document.addEventListener('visibilitychange',tick);
 })();
 </script><script>
@@ -834,9 +1145,9 @@ for(const field of document.querySelectorAll('.answerline input')){
   const css=getComputedStyle(field),n=field.selectionStart-field.value.length/2;
   bar.style.font=css.fontWeight+' '+css.fontSize+' '+css.fontFamily;
   bar.style.fontVariantNumeric='tabular-nums';
-  const ctx=document.createElement('canvas').getContext('2d');ctx.font=css.fontWeight+' '+css.fontSize+' '+css.fontFamily;bar.style.left='calc(50% + '+(n*(ctx.measureText('0').width||parseFloat(css.fontSize)*.6))+'px)';
-  bar.style.height='1.12em';
-  bar.style.top='calc('+ (field.offsetTop+field.offsetHeight/2)+'px - .56em)';
+  const ctx=document.createElement('canvas').getContext('2d');ctx.font=css.fontWeight+' '+css.fontSize+' '+css.fontFamily;bar.style.left='calc(50% + '+(n*((ctx.measureText('0').width||parseFloat(css.fontSize)*.6)+parseFloat(css.letterSpacing)))+'px)';
+  bar.style.height='.86em';
+  bar.style.top='calc('+ (field.offsetTop+field.offsetHeight/2)+'px - .43em)';
  }
  for(const evt of ['focus','blur','input','keyup','click','select'])field.addEventListener(evt,update);
  document.addEventListener('selectionchange',update);
